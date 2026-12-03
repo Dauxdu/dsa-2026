@@ -177,6 +177,37 @@ public:
 
     [[nodiscard]] bool Empty() const noexcept { return size_ == 0; }
 
+    template <typename Visitor>
+    void ForEachElement(Visitor &&visit) const
+    {
+        const Node<T> *node{tail_ != nullptr ? tail_->next : nullptr};
+        for (std::size_t i{0}; i < size_; ++i)
+        {
+            visit(node->value);
+            node = node->next;
+        }
+    }
+
+    template <typename Visitor>
+    void ForEachAdjacentPair(std::size_t pairCount, Visitor &&visit)
+    {
+        if (size_ < 2)
+        {
+            return;
+        }
+        if (pairCount >= size_)
+        {
+            pairCount = size_ - 1;
+        }
+        Node<T> *node{tail_->next};
+        for (std::size_t i{0}; i < pairCount; ++i)
+        {
+            Node<T> *next{node->next};
+            visit(i, node->value, next->value);
+            node = next;
+        }
+    }
+
     void Clear() noexcept
     {
         for (std::size_t i{0}; i < size_; ++i)
