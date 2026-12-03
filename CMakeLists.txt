@@ -5,9 +5,9 @@ set(CMAKE_CXX_MODULE_STD ON)
 
 project(dsa-2026 LANGUAGES CXX)
 
-if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang" OR CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+if(CMAKE_CXX_COMPILER_ID MATCHES "^(AppleClang|Clang|GNU)$")
     add_compile_options(-Wall -Wconversion -Wextra -Wpedantic)
-elseif(CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
+elseif(MSVC)
     add_compile_options(/utf-8 /W4)
 endif()
 

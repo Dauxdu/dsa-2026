@@ -3,5 +3,10 @@
 *.pdb
 
 build/
+.venv/
+__pycache__/
+.ruff_cache/
+
+lab/lab_03/report/.results.*
 
 CMakeUserPresets.json
