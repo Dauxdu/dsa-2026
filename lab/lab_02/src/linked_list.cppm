@@ -178,7 +178,7 @@ public:
     [[nodiscard]] bool Empty() const noexcept { return size_ == 0; }
 
     template <typename Visitor>
-    void ForEachElement(Visitor &&visit) const
+    void forEachElement(Visitor &&visit) const
     {
         const Node<T> *node{tail_ != nullptr ? tail_->next : nullptr};
         for (std::size_t i{0}; i < size_; ++i)
@@ -188,24 +188,32 @@ public:
         }
     }
 
-    template <typename Visitor>
-    void ForEachAdjacentPair(std::size_t pairCount, Visitor &&visit)
+    template <typename Predicate>
+    bool swapAdjacentIf(std::size_t pairCount, Predicate shouldSwap)
     {
-        if (size_ < 2)
+        bool hasSwapped{false};
+        Node<T> *previous{tail_};
+        for (std::size_t i{0}; i < pairCount && i + 1 < size_; ++i)
         {
-            return;
+            Node<T> *left{previous->next};
+            Node<T> *right{left->next};
+            if (shouldSwap(std::as_const(left->value), std::as_const(right->value)))
+            {
+                if (size_ > 2)
+                {
+                    left->next = right->next;
+                    right->next = left;
+                    previous->next = right;
+                }
+                if (right == tail_)
+                {
+                    tail_ = left;
+                }
+                hasSwapped = true;
+            }
+            previous = previous->next;
         }
-        if (pairCount >= size_)
-        {
-            pairCount = size_ - 1;
-        }
-        Node<T> *node{tail_->next};
-        for (std::size_t i{0}; i < pairCount; ++i)
-        {
-            Node<T> *next{node->next};
-            visit(i, node->value, next->value);
-            node = next;
-        }
+        return hasSwapped;
     }
 
     void Clear() noexcept
