@@ -3,10 +3,10 @@ SHELL := /usr/bin/env bash
 .DELETE_ON_ERROR:
 .DEFAULT_GOAL := help
 
-BUILD_DIR ?= build/lab03-release
-CXX ?= g++
+PRESET ?= gcc-release
 PYTHON ?= python3
 REPORT_DIR := lab/lab_03/report
+BUILD_DIR := build/$(PRESET)
 LAB_BINARY := $(BUILD_DIR)/lab/lab_03/lab_03
 RESULTS := $(REPORT_DIR)/results.jsonl
 VENV_PYTHON := .venv/bin/python
@@ -17,7 +17,7 @@ help: ## Show available commands.
 	@awk 'BEGIN { FS = ":.*## " } /^[a-z-]+:.*## / { printf "%-10s %s\n", $$1, $$2 }' Makefile
 
 setup: ## Build the lab and install the plotting dependencies.
-	cmake -S . -B "$(BUILD_DIR)" -G Ninja -DCMAKE_CXX_COMPILER="$(CXX)" -DCMAKE_BUILD_TYPE=Release
+	cmake --preset "$(PRESET)"
 	cmake --build "$(BUILD_DIR)" --target lab_03
 	test -x "$(VENV_PYTHON)" || "$(PYTHON)" -m venv .venv
 	"$(VENV_PYTHON)" -m pip install -r requirements.txt

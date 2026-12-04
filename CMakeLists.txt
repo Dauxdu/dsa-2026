@@ -5,10 +5,11 @@ set(CMAKE_CXX_MODULE_STD ON)
 
 project(dsa-2026 LANGUAGES CXX)
 
+add_library(project_warnings INTERFACE)
 if(CMAKE_CXX_COMPILER_ID MATCHES "^(AppleClang|Clang|GNU)$")
-    add_compile_options(-Wall -Wconversion -Wextra -Wpedantic)
+    target_compile_options(project_warnings INTERFACE -Wall -Wconversion -Wextra -Wpedantic)
 elseif(MSVC)
-    add_compile_options(/utf-8 /W4)
+    target_compile_options(project_warnings INTERFACE /utf-8 /W4)
 endif()
 
 add_subdirectory(lab/lab_01)
