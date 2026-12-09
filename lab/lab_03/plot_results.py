@@ -8,11 +8,12 @@ from matplotlib.axes import Axes
 from matplotlib.ticker import EngFormatter, LogLocator
 
 DEFAULT_REPORT_DIR: Final = Path(__file__).with_name("report")
+
 METRICS: Final[dict[str, str]] = {
     "comparison_count": "Comparisons",
     "copy_count": "Copies",
 }
-# Display name, line color and marker of each algorithm written by main.cpp.
+
 ALGORITHM_STYLES: Final[dict[str, tuple[str, str, str]]] = {
     "bubble": ("Bubble sort", "#00e5ff", "o"),
     "shell": ("Shell sort", "#ffbd00", "s"),
