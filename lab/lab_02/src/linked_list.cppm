@@ -183,13 +183,13 @@ public:
 
   [[nodiscard]] bool Empty() const noexcept { return size_ == 0; }
 
-  template <typename Visitor>
-  void ForEachElement(Visitor &&visit) const
+  template <typename Function>
+  void ForEachElement(Function &&func) const
   {
     const Node<T> *node{tail_ != nullptr ? tail_->next : nullptr};
     for (std::size_t i{0}; i < size_; ++i)
     {
-      visit(node->value);
+      func(node->value);
       node = node->next;
     }
   }
@@ -203,7 +203,7 @@ public:
     {
       Node<T> *left{previous->next};
       Node<T> *right{left->next};
-      if (should_swap(std::as_const(left->value), std::as_const(right->value)))
+      if (should_swap(left->value, right->value))
       {
         if (size_ > 2)
         {

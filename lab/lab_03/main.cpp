@@ -51,7 +51,7 @@ Inputs MakeInputs(int size)
     }
   }
 
-  for (int i = 0; i < size; ++i)
+  for (int i{0}; i < size; ++i)
   {
     inputs[kAscendingTrial].push_back(i);
     inputs[kDescendingTrial].push_back(size - 1 - i);
@@ -75,8 +75,8 @@ void PrintMeasurements(int size, const Measurement &measurement)
   const double divisor{static_cast<double>(measurement.trials.size())};
   for (std::size_t i{0}; i < kAlgorithms.size(); ++i)
   {
-    double comparisons = 0;
-    double copies = 0;
+    double comparisons{0};
+    double copies{0};
     for (const Counts &counts : measurement.trials)
     {
       comparisons += static_cast<double>(counts[i].comparison_count);
@@ -113,8 +113,6 @@ void RunExperiment(int size)
   {
     PrintMeasurements(size, measurement);
   }
-  // Flushes every C output stream, so redirected output shows the progress.
-  std::fflush(nullptr);
 }
 
 int main()

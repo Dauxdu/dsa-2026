@@ -25,12 +25,6 @@ namespace sorting
     return left < right;
   }
 
-  void ExchangeValues(int &left, int &right, stats &counts)
-  {
-    std::swap(left, right);
-    counts.copy_count += kCopiesPerSwap;
-  }
-
   export [[nodiscard]] stats SortBubble(std::vector<int> &values)
   {
     stats counts;
@@ -44,9 +38,7 @@ namespace sorting
       list.PushTail(value);
     }
     const auto is_out_of_order = [&counts](const int &left, const int &right)
-    {
-      return IsLess(right, left, counts);
-    };
+    { return IsLess(right, left, counts); };
     for (std::size_t pairs{list.Size() - 1}; pairs > 0; --pairs)
     {
       if (list.SwapAdjacentIf(pairs, is_out_of_order) == 0)
@@ -104,7 +96,8 @@ namespace sorting
       {
         return right + 1;
       }
-      ExchangeValues(values[left], values[right], counts);
+      std::swap(values[left], values[right]);
+      counts.copy_count += kCopiesPerSwap;
       ++left;
     }
   }
