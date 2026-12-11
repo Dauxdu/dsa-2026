@@ -6,11 +6,8 @@ import linked_list;
 namespace sorting
 {
 
-  // The assignment counts one std::swap as three copies.
   constexpr std::size_t kCopiesPerSwap = 3;
-  // Saving an element before an insertion and putting it back afterwards.
   constexpr std::size_t kCopiesPerInsertion = 2;
-  // Copying an element into the linked list and back into the vector.
   constexpr std::size_t kCopiesPerElementTransfer = 2;
 
   export struct stats
@@ -47,7 +44,7 @@ namespace sorting
       }
     }
 
-    auto output{values.begin()};
+    std::vector<int>::iterator output{values.begin()};
     list.ForEachElement([&output](const int &value)
                         { *output++ = value; });
     counts.copy_count += kCopiesPerElementTransfer * values.size();
@@ -76,12 +73,12 @@ namespace sorting
     return counts;
   }
 
-  [[nodiscard]] std::size_t PartitionQuick(std::span<int> values, stats &counts)
+  [[nodiscard]] std::size_t PartitionQuick(std::vector<int> &values, std::size_t begin, std::size_t end, stats &counts)
   {
-    const int pivot{values[(values.size() - 1) / 2]};
+    const int pivot{values[begin + (end - begin - 1) / 2]};
     ++counts.copy_count;
-    std::size_t left{0};
-    std::size_t right{values.size()};
+    std::size_t left{begin};
+    std::size_t right{end};
     while (true)
     {
       while (IsLess(values[left], pivot, counts))
@@ -102,22 +99,22 @@ namespace sorting
     }
   }
 
-  void SortQuickRange(std::span<int> values, stats &counts)
+  void SortQuickRange(std::vector<int> &values, std::size_t begin, std::size_t end, stats &counts)
   {
-    while (values.size() > 1)
+    while (end - begin > 1)
     {
-      const std::size_t split{PartitionQuick(values, counts)};
-      const std::span<int> left{values.first(split)};
-      const std::span<int> right{values.subspan(split)};
-      if (left.size() < right.size())
+      const std::size_t split{PartitionQuick(values, begin, end, counts)};
+      const std::size_t left_size{split - begin};
+      const std::size_t right_size{end - split};
+      if (left_size < right_size)
       {
-        SortQuickRange(left, counts);
-        values = right;
+        SortQuickRange(values, begin, split, counts);
+        begin = split;
       }
       else
       {
-        SortQuickRange(right, counts);
-        values = left;
+        SortQuickRange(values, split, end, counts);
+        end = split;
       }
     }
   }
@@ -125,7 +122,7 @@ namespace sorting
   export [[nodiscard]] stats SortQuick(std::vector<int> &values)
   {
     stats counts;
-    SortQuickRange(std::span<int>{values}, counts);
+    SortQuickRange(values, 0, values.size(), counts);
     return counts;
   }
 
